@@ -1,0 +1,11 @@
+Photosynthesis Overview
+Photosynthesis is the process by which plants, algae and some bacteria convert light energy into chemical energy. The chemical energy is stored in glucose, which the organism later uses for growth and respiration. The overall reaction uses carbon dioxide and water and releases oxygen as a by-product.
+
+Light Dependent Reactions
+The light dependent reactions take place in the thylakoid membranes of the chloroplast. Chlorophyll absorbs light, mainly in the red and blue parts of the spectrum. The absorbed energy splits water molecules, which releases oxygen, protons and electrons. The electrons move along an electron transport chain and drive the production of ATP and NADPH.
+
+Calvin Cycle
+The Calvin cycle takes place in the stroma of the chloroplast. The enzyme RuBisCO fixes carbon dioxide to a five carbon sugar called ribulose bisphosphate. ATP and NADPH from the light reactions are used to reduce the resulting molecules into G3P. Some G3P is used to build glucose, while the rest regenerates ribulose bisphosphate.
+
+Limiting Factors
+The rate of photosynthesis depends on light intensity, carbon dioxide concentration and temperature. At low light intensity, light is the limiting factor. Very high temperatures reduce the rate because enzymes such as RuBisCO work less efficiently.
