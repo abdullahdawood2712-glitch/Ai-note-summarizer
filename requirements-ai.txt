@@ -1,0 +1,5 @@
+# Optional: abstractive (generative) summaries and SciTLDR download
+transformers>=4.40
+torch>=2.2
+sentencepiece
+datasets>=2.19
