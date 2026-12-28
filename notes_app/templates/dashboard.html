@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My summaries</h1>
+{% if not documents %}
+<p class="card">Nothing saved yet. <a href="{{ url_for('workspace') }}">Summarize a document</a>.</p>
+{% endif %}
+{% for doc in documents %}
+<div class="card row">
+  <div><a href="{{ url_for('view', doc_id=doc.id) }}">{{ doc.title }}</a><br><small>{{ doc.created_at }} UTC</small></div>
+  <form method="post" action="{{ url_for('delete', doc_id=doc.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="secondary">Delete</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

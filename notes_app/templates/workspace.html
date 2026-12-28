@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New summary</h1>
+<form id="form" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title (optional) <input name="title" maxlength="120"></label>
+  <label>Upload PDF, DOCX or TXT (max 10 MB) <input type="file" name="file" accept=".pdf,.docx,.txt"></label>
+  <label>…or paste text (ignored if a file is chosen) <textarea name="text" rows="7"></textarea></label>
+  <div class="options">
+    <label>Length <select name="length"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select></label>
+    <label>Style <select name="style"><option value="bullets">Bullet points</option><option value="headings">Headings</option><option value="paragraph">Paragraph</option></select></label>
+    <label>Engine <select name="engine"><option value="extractive">Extractive (source sentences)</option><option value="transformers">AI model (DistilBART)</option></select></label>
+  </div>
+  <button type="button" id="preview" class="secondary">Preview text</button>
+  <button type="submit">Summarize</button>
+</form>
+<p id="loading" class="notice" role="status" hidden>Working… long documents and the first AI model run can take a while.</p>
+<p id="error" class="alert" role="alert" hidden></p>
+<p class="notice">Summaries may omit or misrepresent information. Check important facts against the source.</p>
+<div class="grid">
+  <section class="card"><h2>Source preview <small id="words"></small></h2><pre id="source">Nothing loaded yet.</pre></section>
+  <div>
+    <section class="card"><h2>Summary</h2><div id="warnings"></div><div id="summary">No summary yet.</div></section>
+    <section class="card"><h2>Key points</h2><ul id="points"></ul><h2>Key terms</h2><p id="terms"></p></section>
+    <section class="card" id="actions" hidden>
+      <button type="button" id="save">Save to my summaries</button>
+      Export: <a class="button" data-fmt="pdf">PDF</a> <a class="button" data-fmt="docx">DOCX</a> <a class="button" data-fmt="txt">TXT</a>
+    </section>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

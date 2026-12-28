@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ doc.title }}</h1>
+<p class="notice">Automatically generated. It may omit or misrepresent information. Check important facts against the source.</p>
+<p>Export:
+  {% for fmt in ["pdf", "docx", "txt"] %}<a class="button" href="{{ url_for('export', doc_id=doc.id, fmt=fmt) }}">{{ fmt|upper }}</a> {% endfor %}
+</p>
+{% for w in result.warnings %}<p class="alert">{{ w }}</p>{% endfor %}
+<div class="grid">
+  <section class="card"><h2>Source text</h2><pre>{{ doc.source_text }}</pre></section>
+  <section class="card">
+    {% for s in result.sections %}<h2>{{ s.heading }}</h2>
+      {% if result.style == "paragraph" %}<p>{{ s.bullets|join(" ") }}</p>
+      {% else %}<ul>{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    {% endfor %}
+    <h2>Key points</h2><ul>{% for p in result.key_points %}<li>{{ p }}</li>{% endfor %}</ul>
+    <h2>Key terms</h2><p>{% for t in result.key_terms %}<span class="term">{{ t }}</span> {% endfor %}</p>
+  </section>
+</div>
+{% endblock %}
